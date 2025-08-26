@@ -1,0 +1,34 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: tcp-server
+    ports:
+      - "9000:9000"
+
+  client1:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: tcp-client1
+    environment:
+      - SERVER_ADDR=server:9000
+      - MODE=interactive
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true
+
+  client2:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: tcp-client2
+    environment:
+      - SERVER_ADDR=server:9000
+      - MODE=interactive
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true

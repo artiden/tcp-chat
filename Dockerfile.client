@@ -1,0 +1,10 @@
+# Build stage
+FROM golang:1.23.3-alpine AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -o /client ./cmd/client
+
+# Runtime stage
+FROM scratch
+COPY --from=build /client /client
+ENTRYPOINT ["/client"]
